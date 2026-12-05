@@ -10,35 +10,144 @@
       "name": "Master Reference",
       "images": [
         {
-          "url": "./images/mia_master.jpg",
-          "caption": "Mia Shirokawa - Master Reference"
+          "url": "./images/master/image (25).jpg",
+          "caption": "image (25)"
         }
       ]
     },
     {
       "id": "cafe",
       "name": "Cafe",
-      "images": []
+      "images": [
+        {
+          "url": "./images/cafe/image (1).jpg",
+          "caption": "image (1)"
+        },
+        {
+          "url": "./images/cafe/image (19).jpg",
+          "caption": "image (19)"
+        },
+        {
+          "url": "./images/cafe/image (20).jpg",
+          "caption": "image (20)"
+        },
+        {
+          "url": "./images/cafe/image (26).jpg",
+          "caption": "image (26)"
+        },
+        {
+          "url": "./images/cafe/image (6).jpg",
+          "caption": "image (6)"
+        },
+        {
+          "url": "./images/cafe/image (8).jpg",
+          "caption": "image (8)"
+        }
+      ]
     },
     {
       "id": "travel",
       "name": "Travel",
-      "images": []
+      "images": [
+        {
+          "url": "./images/travel/image (12).jpg",
+          "caption": "image (12)"
+        },
+        {
+          "url": "./images/travel/image (2).jpg",
+          "caption": "image (2)"
+        },
+        {
+          "url": "./images/travel/image (9).jpg",
+          "caption": "image (9)"
+        }
+      ]
     },
     {
       "id": "fashion",
       "name": "Fashion",
-      "images": []
+      "images": [
+        {
+          "url": "./images/fashion/image (16).jpg",
+          "caption": "image (16)"
+        },
+        {
+          "url": "./images/fashion/image (22).jpg",
+          "caption": "image (22)"
+        },
+        {
+          "url": "./images/fashion/image (23).jpg",
+          "caption": "image (23)"
+        },
+        {
+          "url": "./images/fashion/image (7).jpg",
+          "caption": "image (7)"
+        }
+      ]
     },
     {
       "id": "swimwear",
       "name": "Swimwear",
-      "images": []
+      "images": [
+        {
+          "url": "./images/swimwear/image (10).jpg",
+          "caption": "image (10)"
+        },
+        {
+          "url": "./images/swimwear/image (11).jpg",
+          "caption": "image (11)"
+        },
+        {
+          "url": "./images/swimwear/image (13).jpg",
+          "caption": "image (13)"
+        },
+        {
+          "url": "./images/swimwear/image (14).jpg",
+          "caption": "image (14)"
+        },
+        {
+          "url": "./images/swimwear/image (15).jpg",
+          "caption": "image (15)"
+        },
+        {
+          "url": "./images/swimwear/image (17).jpg",
+          "caption": "image (17)"
+        },
+        {
+          "url": "./images/swimwear/image (24).jpg",
+          "caption": "image (24)"
+        },
+        {
+          "url": "./images/swimwear/image (27).jpg",
+          "caption": "image (27)"
+        },
+        {
+          "url": "./images/swimwear/image (3).jpg",
+          "caption": "image (3)"
+        },
+        {
+          "url": "./images/swimwear/image (4).jpg",
+          "caption": "image (4)"
+        }
+      ]
     },
     {
       "id": "home",
       "name": "My Home",
-      "images": []
+      "images": [
+        {
+          "url": "./images/home/image (18).jpg",
+          "caption": "image (18)"
+        },
+        {
+          "url": "./images/home/image (21).jpg",
+          "caption": "image (21)"
+        },
+        {
+          "url": "./images/home/image (5).jpg",
+          "caption": "image (5)"
+        }
+      ]
     }
   ]
 }
