@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,94 +6,175 @@
 <title>Mia Shirokawa | Gallery</title>
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #f8f5f2;
   color: #403833;
   font-family: Arial, sans-serif;
 }
+
 header {
   text-align: center;
-  padding: 42px 16px 28px;
+  padding: 45px 15px;
   background: #eee5df;
 }
+
 h1 {
-  margin: 0;
   font-family: Georgia, serif;
   font-weight: normal;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
+
 header p { color: #85766d; }
+
 main {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: auto;
-  padding: 24px 16px;
+  padding: 20px;
 }
-h2 {
-  font-size: 18px;
+
+.profile {
+  text-align: center;
+  margin: 30px 0;
+  line-height: 1.8;
+}
+
+.category {
+  margin: 40px 0;
+}
+
+.category h2 {
+  font-family: Georgia, serif;
   font-weight: normal;
   border-bottom: 1px solid #d8ccc3;
   padding-bottom: 10px;
-  margin-top: 30px;
 }
+
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
-.item {
+
+.card {
   background: white;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
 }
-.item img {
+
+.card img {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   display: block;
 }
+
 .caption {
   padding: 10px;
   font-size: 13px;
 }
+
 .empty {
   color: #96877e;
+  padding: 20px;
   background: #eee9e5;
-  padding: 24px 12px;
   text-align: center;
-  border-radius: 8px;
   grid-column: 1 / -1;
 }
+
 footer {
   text-align: center;
   padding: 30px;
-  color: #96877e;
   font-size: 12px;
+  color: #96877e;
 }
+
 @media (min-width: 700px) {
   .gallery { grid-template-columns: repeat(4, 1fr); }
 }
 </style>
 </head>
+
 <body>
+
 <header>
   <h1>Mia Shirokawa</h1>
   <p>My Lifestyle Gallery</p>
 </header>
-<main>
-  <h2>Profile</h2>
-  <p>Welcome to Mia's visual diary.</p>
 
-  <h2>Photo Gallery</h2>
-  <div class="gallery" id="gallery">
-    <div class="empty">
-      画像はこれから追加します。<br>
-      Images coming soon.
-    </div>
+<main>
+  <div class="profile">
+    <p>26 years old · Tokyo</p>
+    <p>AI-generated fictional lifestyle creator.</p>
   </div>
+
+  <div id="contents">Loading...</div>
 </main>
+
 <footer>
-  AI-generated fictional character · Mia Shirokawa
+  © Mia Shirokawa · AI-generated fictional character
 </footer>
+
+<script>
+async function loadGallery() {
+  const container = document.getElementById("contents");
+
+  try {
+    const response = await fetch("./images.json");
+    if (!response.ok) throw new Error("JSON loading failed");
+
+    const data = await response.json();
+    container.innerHTML = "";
+
+    data.categories.forEach(category => {
+      const section = document.createElement("section");
+      section.className = "category";
+
+      const title = document.createElement("h2");
+      title.textContent = category.name;
+      section.appendChild(title);
+
+      const gallery = document.createElement("div");
+      gallery.className = "gallery";
+
+      if (!category.images || category.images.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Images coming soon.";
+        gallery.appendChild(empty);
+      } else {
+        category.images.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const img = document.createElement("img");
+          img.src = item.url;
+          img.alt = item.caption || category.name;
+          img.loading = "lazy";
+
+          const caption = document.createElement("div");
+          caption.className = "caption";
+          caption.textContent = item.caption || "";
+
+          card.appendChild(img);
+          card.appendChild(caption);
+          gallery.appendChild(card);
+        });
+      }
+
+      section.appendChild(gallery);
+      container.appendChild(section);
+    });
+
+  } catch (error) {
+    container.textContent = "画像データを読み込めませんでした。";
+    console.error(error);
+  }
+}
+
+loadGallery();
+</script>
+
 </body>
 </html>
