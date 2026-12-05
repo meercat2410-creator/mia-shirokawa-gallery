@@ -8,7 +8,12 @@
     {
       "id": "master",
       "name": "Master Reference",
-      "images": []
+      "images": [
+        {
+          "url": "./images/mia_master.jpg",
+          "caption": "Mia Shirokawa - Master Reference"
+        }
+      ]
     },
     {
       "id": "cafe",
