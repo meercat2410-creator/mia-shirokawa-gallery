@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "name": "Mia Shirokawa",
+    "age": 26,
+    "description": "AI-generated fictional lifestyle creator."
+  },
+  "categories": [
+    {
+      "id": "master",
+      "name": "Master Reference",
+      "images": []
+    },
+    {
+      "id": "cafe",
+      "name": "Cafe",
+      "images": []
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "images": []
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion",
+      "images": []
+    },
+    {
+      "id": "swimwear",
+      "name": "Swimwear",
+      "images": []
+    },
+    {
+      "id": "home",
+      "name": "My Home",
+      "images": []
+    }
+  ]
+}
