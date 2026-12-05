@@ -1,0 +1,75 @@
+name: Update Mia Gallery
+
+on:
+  push:
+    paths:
+      - 'images/**'
+      - '.github/workflows/update-gallery.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate images.json
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          categories = {
+              "master": "Master Reference",
+              "cafe": "Cafe",
+              "travel": "Travel",
+              "fashion": "Fashion",
+              "swimwear": "Swimwear",
+              "home": "My Home"
+          }
+
+          result = {
+              "profile": {
+                  "name": "Mia Shirokawa",
+                  "age": 26,
+                  "description": "AI-generated fictional lifestyle creator."
+              },
+              "categories": []
+          }
+
+          for folder, name in categories.items():
+              directory = Path("images") / folder
+
+              images = []
+              if directory.exists():
+                  for file in sorted(directory.iterdir()):
+                      if file.suffix.lower() in [".jpg", ".jpeg", ".png", ".webp"]:
+                          images.append({
+                              "url": "./" + str(file).replace("\\", "/"),
+                              "caption": file.stem
+                          })
+
+              result["categories"].append({
+                  "id": folder,
+                  "name": name,
+                  "images": images
+              })
+
+          Path("images.json").write_text(
+              json.dumps(result, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add images.json
+          git diff --cached --quiet || git commit -m "Automatically update image gallery"
+          git push
